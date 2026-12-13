@@ -18,16 +18,6 @@ void count_bits() {
     (void)bits;
 }
 
-void digit_sum() {
-    int n = 9081;
-    int total = 0;
-    while (n > 0) {
-        total += n % 10;
-        n /= 10;
-    }
-    (void)total;
-}
-
 void double_value() {
     int x = 21;
     int doubled = x * 2;
@@ -52,21 +42,20 @@ void is_prime() {
 }
 
 extern "C" int still_bridge();
-extern "C" void lunar_signal();
-extern "C" void lucid_fjord();
-extern "C" void golden_lantern();
-extern "C" void sable_maple();
+extern "C" void sable_meadow();
+extern "C" void eager_kite();
+extern "C" void prime_quartz();
+extern "C" void ivory_prism();
 
 int main() {
     average_values();
     count_bits();
-    digit_sum();
     double_value();
     collect_triples();
     is_prime();
-    lunar_signal();
-    lucid_fjord();
-    golden_lantern();
-    sable_maple();
+    sable_meadow();
+    eager_kite();
+    prime_quartz();
+    ivory_prism();
     return still_bridge();
 }
