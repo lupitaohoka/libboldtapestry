@@ -41,11 +41,29 @@ void is_prime() {
     (void)prime;
 }
 
+void digit_sum() {
+    int n = 9081;
+    int total = 0;
+    while (n > 0) {
+        total += n % 10;
+        n /= 10;
+    }
+    (void)total;
+}
+
+void count_multiples() {
+    int count = 0;
+    for (int i = 1; i <= 100; ++i) {
+        if (i % 7 == 0) count += 1;
+    }
+    (void)count;
+}
+
 extern "C" int still_bridge();
-extern "C" void sable_meadow();
-extern "C" void eager_kite();
-extern "C" void prime_quartz();
-extern "C" void ivory_prism();
+extern "C" void amber_quartz();
+extern "C" void placid_delta();
+extern "C" void sable_crescent();
+extern "C" void clever_canyon();
 
 int main() {
     average_values();
@@ -53,9 +71,11 @@ int main() {
     double_value();
     collect_triples();
     is_prime();
-    sable_meadow();
-    eager_kite();
-    prime_quartz();
-    ivory_prism();
+    digit_sum();
+    count_multiples();
+    amber_quartz();
+    placid_delta();
+    sable_crescent();
+    clever_canyon();
     return still_bridge();
 }
