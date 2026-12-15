@@ -41,16 +41,6 @@ void is_prime() {
     (void)prime;
 }
 
-void digit_sum() {
-    int n = 9081;
-    int total = 0;
-    while (n > 0) {
-        total += n % 10;
-        n /= 10;
-    }
-    (void)total;
-}
-
 void count_multiples() {
     int count = 0;
     for (int i = 1; i <= 100; ++i) {
@@ -86,7 +76,6 @@ int main() {
     double_value();
     collect_triples();
     is_prime();
-    digit_sum();
     count_multiples();
     count_down();
     divisor_count();
@@ -94,6 +83,7 @@ int main() {
     placid_delta();
     sable_crescent();
     clever_canyon();
+    return still_bridge();
     return still_bridge();
     return still_bridge();
 }
