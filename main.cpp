@@ -65,6 +65,21 @@ void digit_sum() {
     (void)total;
 }
 
+void divisor_count() {
+    int n = 36;
+    int count = 0;
+    for (int d = 1; d <= n; ++d) {
+        if (n % d == 0) count += 1;
+    }
+    (void)count;
+}
+
+void half_value() {
+    int x = 85;
+    int half = x / 2;
+    (void)half;
+}
+
 extern "C" int still_bridge();
 extern "C" void amber_quartz();
 extern "C" void placid_delta();
@@ -80,10 +95,13 @@ int main() {
     count_down();
     count_bits();
     digit_sum();
+    divisor_count();
+    half_value();
     amber_quartz();
     placid_delta();
     sable_crescent();
     clever_canyon();
+    return still_bridge();
     return still_bridge();
     return still_bridge();
     return still_bridge();
