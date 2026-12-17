@@ -45,6 +45,26 @@ void count_down() {
     (void)acc;
 }
 
+void count_bits() {
+    unsigned int n = 0b10110101u;
+    int bits = 0;
+    while (n != 0) {
+        bits += static_cast<int>(n & 1u);
+        n >>= 1;
+    }
+    (void)bits;
+}
+
+void digit_sum() {
+    int n = 9081;
+    int total = 0;
+    while (n > 0) {
+        total += n % 10;
+        n /= 10;
+    }
+    (void)total;
+}
+
 extern "C" int still_bridge();
 extern "C" void amber_quartz();
 extern "C" void placid_delta();
@@ -58,10 +78,13 @@ int main() {
     is_prime();
     count_multiples();
     count_down();
+    count_bits();
+    digit_sum();
     amber_quartz();
     placid_delta();
     sable_crescent();
     clever_canyon();
+    return still_bridge();
     return still_bridge();
     return still_bridge();
     return still_bridge();
