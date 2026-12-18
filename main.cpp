@@ -75,6 +75,31 @@ void compute_bitwise_majority() {
     (void)result;
 }
 
+void generate_padovan_sequence() {
+    std::vector<long long> padovan = {1, 1, 1};
+    for (int i = 3; i < 40; ++i) {
+        padovan.push_back(padovan[static_cast<std::size_t>(i - 2)] + padovan[static_cast<std::size_t>(i - 3)]);
+    }
+    long long last = padovan.back();
+    long long odd_sum = 0;
+    for (long long v : padovan) if (v % 2) odd_sum += v;
+    (void)last;
+    (void)odd_sum;
+}
+
+void validate_upca_barcode() {
+    std::string upc = "036000291452";
+    int odd_sum = 0, even_sum = 0;
+    for (std::size_t i = 0; i < 11; ++i) {
+        if (i % 2 == 0) odd_sum += upc[i] - '0';
+        else even_sum += upc[i] - '0';
+    }
+    int total = odd_sum * 3 + even_sum;
+    int check_digit = (10 - total % 10) % 10;
+    int result = check_digit == upc[11] - '0' ? check_digit + 10 : check_digit;
+    (void)result;
+}
+
 extern "C" int still_bridge();
 extern "C" void amber_quartz();
 extern "C" void placid_delta();
@@ -90,10 +115,13 @@ int main() {
     count_down();
     run_length_encode_text();
     compute_bitwise_majority();
+    generate_padovan_sequence();
+    validate_upca_barcode();
     amber_quartz();
     placid_delta();
     sable_crescent();
     clever_canyon();
+    return still_bridge();
     return still_bridge();
     return still_bridge();
     return still_bridge();
