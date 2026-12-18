@@ -45,6 +45,36 @@ void count_down() {
     (void)acc;
 }
 
+void run_length_encode_text() {
+    std::string input = "aaabbcdddddeff";
+    std::string encoded;
+    std::size_t i = 0;
+    while (i < input.size()) {
+        std::size_t j = i;
+        while (j < input.size() && input[j] == input[i]) ++j;
+        encoded.push_back(input[i]);
+        encoded += std::to_string(j - i);
+        i = j;
+    }
+    bool compressed = encoded.size() < input.size();
+    (void)compressed;
+    (void)encoded;
+}
+
+void compute_bitwise_majority() {
+    unsigned int a = 0b11001010u;
+    unsigned int b = 0b10101100u;
+    unsigned int c = 0b11110000u;
+    unsigned int majority = (a & b) | (b & c) | (a & c);
+    int agreed = 0;
+    for (unsigned int bit = 0; bit < 8u; ++bit) {
+        int votes = static_cast<int>(((a >> bit) & 1u) + ((b >> bit) & 1u) + ((c >> bit) & 1u));
+        agreed += votes >= 2 ? 1 : 0;
+    }
+    unsigned int result = majority + static_cast<unsigned int>(agreed);
+    (void)result;
+}
+
 extern "C" int still_bridge();
 extern "C" void amber_quartz();
 extern "C" void placid_delta();
@@ -58,10 +88,13 @@ int main() {
     is_prime();
     count_multiples();
     count_down();
+    run_length_encode_text();
+    compute_bitwise_majority();
     amber_quartz();
     placid_delta();
     sable_crescent();
     clever_canyon();
+    return still_bridge();
     return still_bridge();
     return still_bridge();
     return still_bridge();
