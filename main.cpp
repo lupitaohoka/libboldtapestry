@@ -133,6 +133,34 @@ void levenshtein_edit_distance() {
     (void)distance;
 }
 
+void verify_cross_product_antisymmetry() {
+    long long ux = 4, uy = 1;
+    long long vx = 2, vy = 5;
+    long long cross = ux * vy - uy * vx;
+    long long reversed = vx * uy - vy * ux;
+    bool antisymmetric = cross == -reversed;
+    long long result = cross;
+    (void)antisymmetric;
+    (void)result;
+}
+
+void measure_elias_omega_length() {
+    unsigned int values[4] = {1u, 2u, 9u, 100u};
+    int total = 0;
+    for (unsigned int v : values) {
+        int length = 1;
+        while (v > 1u) {
+            int bits = 0;
+            for (unsigned int t = v; t != 0u; t >>= 1) ++bits;
+            length += bits;
+            v = static_cast<unsigned int>(bits - 1);
+        }
+        total += length;
+    }
+    int result = total;
+    (void)result;
+}
+
 extern "C" int still_bridge();
 extern "C" void amber_quartz();
 extern "C" void placid_delta();
@@ -152,6 +180,8 @@ int main() {
     deposit_bits_into_mask();
     generate_padovan_sequence();
     levenshtein_edit_distance();
+    verify_cross_product_antisymmetry();
+    measure_elias_omega_length();
     amber_quartz();
     placid_delta();
     sable_crescent();
