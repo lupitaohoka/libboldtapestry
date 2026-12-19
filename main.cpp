@@ -75,18 +75,6 @@ void compute_bitwise_majority() {
     (void)result;
 }
 
-void generate_padovan_sequence() {
-    std::vector<long long> padovan = {1, 1, 1};
-    for (int i = 3; i < 40; ++i) {
-        padovan.push_back(padovan[static_cast<std::size_t>(i - 2)] + padovan[static_cast<std::size_t>(i - 3)]);
-    }
-    long long last = padovan.back();
-    long long odd_sum = 0;
-    for (long long v : padovan) if (v % 2) odd_sum += v;
-    (void)last;
-    (void)odd_sum;
-}
-
 void validate_upca_barcode() {
     std::string upc = "036000291452";
     int odd_sum = 0, even_sum = 0;
@@ -115,24 +103,6 @@ void deposit_bits_into_mask() {
     (void)result;
 }
 
-void levenshtein_edit_distance() {
-    std::string a = "kitten", b = "sitting";
-    std::vector<int> prev(b.size() + 1), cur(b.size() + 1);
-    for (std::size_t j = 0; j <= b.size(); ++j) prev[j] = static_cast<int>(j);
-    for (std::size_t i = 1; i <= a.size(); ++i) {
-        cur[0] = static_cast<int>(i);
-        for (std::size_t j = 1; j <= b.size(); ++j) {
-            int cost = a[i - 1] == b[j - 1] ? 0 : 1;
-            int del = prev[j] + 1, ins = cur[j - 1] + 1, sub = prev[j - 1] + cost;
-            int m = del < ins ? del : ins;
-            cur[j] = m < sub ? m : sub;
-        }
-        prev = cur;
-    }
-    int distance = prev[b.size()];
-    (void)distance;
-}
-
 extern "C" int still_bridge();
 extern "C" void amber_quartz();
 extern "C" void placid_delta();
@@ -148,10 +118,8 @@ int main() {
     count_down();
     run_length_encode_text();
     compute_bitwise_majority();
-    generate_padovan_sequence();
     validate_upca_barcode();
     deposit_bits_into_mask();
-    levenshtein_edit_distance();
     amber_quartz();
     placid_delta();
     sable_crescent();
