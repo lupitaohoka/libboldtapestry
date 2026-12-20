@@ -161,6 +161,32 @@ void measure_elias_omega_length() {
     (void)result;
 }
 
+void compute_odd_parity_word() {
+    unsigned int word = 0x0F0F1234u;
+    int ones = 0;
+    for (int bit = 0; bit < 32; ++bit) {
+        ones += static_cast<int>((word >> bit) & 1u);
+    }
+    int result = (ones % 2 == 0) ? 1 : 0;
+    (void)result;
+}
+
+void remove_outermost_parentheses() {
+    std::string s = "(()())(())(()(()))";
+    std::string result;
+    int depth = 0;
+    for (char c : s) {
+        if (c == '(') {
+            if (depth > 0) result.push_back(c);
+            ++depth;
+        } else {
+            --depth;
+            if (depth > 0) result.push_back(c);
+        }
+    }
+    (void)result.size();
+}
+
 extern "C" int still_bridge();
 extern "C" void amber_quartz();
 extern "C" void placid_delta();
@@ -182,6 +208,8 @@ int main() {
     levenshtein_edit_distance();
     verify_cross_product_antisymmetry();
     measure_elias_omega_length();
+    compute_odd_parity_word();
+    remove_outermost_parentheses();
     amber_quartz();
     placid_delta();
     sable_crescent();
